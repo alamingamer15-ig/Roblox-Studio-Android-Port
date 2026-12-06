@@ -1,19 +1,10 @@
 {
   "name": "Roblox Studio Android Port - Reverse Engineering",
   "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "features": {
-    "ghcr.io/devcontainers/features/java:1": {
-      "version": "21",
-      "jdkDistro": "tem"
-    },
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "22"
-    }
+    "dockerfile": "Dockerfile",
+    "context": ".."
   },
   "remoteUser": "vscode",
-  "postCreateCommand": "sudo npm install --global @anthropic-ai/claude-code",
   "customizations": {
     "vscode": {
       "extensions": [
