@@ -1,0 +1,30 @@
+---
+on:
+  workflow_dispatch:
+    inputs:
+      instructions:
+        description: "Describe the devcontainer issue or paste the build error log"
+        required: true
+        type: string
+
+permissions: read-all
+
+safe-outputs:
+  create-pull-request:
+    title-prefix: "[Agent Fix] "
+    labels: ["devcontainer", "automated-fix"]
+---
+
+# Fix Devcontainer Configuration
+
+You are tasked with diagnosing and fixing issues in this repository's `.devcontainer` setup.
+
+## User Instructions / Error Context
+${{ github.event.inputs.instructions }}
+
+## Steps to Follow
+1. **Inspect Configuration**: Read `.devcontainer/devcontainer.json`, any referenced `Dockerfile`, `docker-compose.yml`, and lifecycle scripts (like `postCreateCommand` or `setup.sh`).
+2. **Diagnose the Problem**: Compare the user's instructions/error logs against the devcontainer files. Check for broken feature versions, invalid JSON syntax, missing OS packages, path mismatches, or permission issues.
+3. **Validate & Test**: If `@devcontainers/cli` or Docker is available in the runner environment, run `devcontainer build --workspace-folder .` (or validate the JSON/Dockerfile syntax) to verify your changes build cleanly.
+4. **Apply the Fix**: Edit the broken files inside `.devcontainer/` with clean, minimal changes.
+5. **Open a Pull Request**: Summarize the root cause of the devcontainer failure and explain what you changed to fix it.
