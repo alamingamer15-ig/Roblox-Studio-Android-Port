@@ -44,7 +44,7 @@ ARG GHIDRA_SHA256=ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4
 ARG GHIDRAMCP_VERSION=2.0
 
 RUN set -eux; \
-    mkdir -p /opt/ghidra /opt/ghidra-mcp-extension; \
+    mkdir -p /opt/ghidra-mcp-extension; \
     GHIDRA_URL="$(curl -fsSL \
       "https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/tags/Ghidra_${GHIDRA_VERSION}_build" \
       | jq -er '.assets[] | select(.name | test("^ghidra_12\\.1\\.4_PUBLIC_.*\\.zip$")) | .browser_download_url' \
