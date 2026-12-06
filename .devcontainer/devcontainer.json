@@ -1,5 +1,5 @@
 {
-  "name": "Reverse Engineering Workstation",
+  "name": "Roblox Studio Android Port - Reverse Engineering",
   "build": {
     "dockerfile": "Dockerfile"
   },
@@ -13,12 +13,7 @@
     }
   },
   "remoteUser": "vscode",
-  "containerEnv": {
-    "GHIDRA_HOME": "/opt/ghidra",
-    "GHIDRA_MCP_HOME": "/opt/ghidra-mcp",
-    "PATH": "/opt/ghidra/support:/usr/local/bin:${containerEnv:PATH}"
-  },
-  "postCreateCommand": "claude mcp add ghidra-headless -- /usr/local/bin/ghidra-mcp-headless",
+  "postCreateCommand": "sudo npm install --global @anthropic-ai/claude-code",
   "customizations": {
     "vscode": {
       "extensions": [
