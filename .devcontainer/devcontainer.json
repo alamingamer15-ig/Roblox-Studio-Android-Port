@@ -1,0 +1,32 @@
+{
+  "name": "Reverse Engineering Workstation",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "jdkDistro": "tem"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "GHIDRA_HOME": "/opt/ghidra",
+    "GHIDRA_MCP_HOME": "/opt/ghidra-mcp",
+    "PATH": "/opt/ghidra/support:/usr/local/bin:${containerEnv:PATH}"
+  },
+  "postCreateCommand": "claude mcp add ghidra-headless -- /usr/local/bin/ghidra-mcp-headless",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-python.python",
+        "redhat.java"
+      ]
+    }
+  }
+}
