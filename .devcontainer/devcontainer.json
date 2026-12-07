@@ -1,0 +1,5 @@
+{
+  "name": "Roblox Studio Android Port",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "sudo apt update && sudo apt install -y python3 openjdk-21-jdk g++ gcc cmake git gh clang"
+}
